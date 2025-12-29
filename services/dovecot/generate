@@ -1,0 +1,100 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo "WORKDIR not set"
+	exit 1
+} >&2
+
+source "${ROOTDIR}/tools/configreader"
+
+# Disabled, do nothing.
+config_read_bool CMS_DOVECOT_ENABLE || exit 0
+
+dovecot_dir="${OUTDIR}/target/etc/dovecot/"
+mkdir -p "${dovecot_dir}"
+
+exec >"${dovecot_dir}/dovecot.conf"
+
+if config_read_bool CMS_DOVECOT_VERSION_2_4; then
+	echo "dovecot_config_version = 2.4.0"
+	echo "dovecot_storage_version = 2.4.0"
+else
+	# Need to test that on debian:bookworm
+	echo "dovecot_config_version = 2.3.0"
+	echo "dovecot_storage_version = 2.3.0"
+fi
+
+echo "mail_privileged_group = mail"
+
+if config_read_bool CMS_DOVECOT_VERSION_2_4; then
+	echo "mail_driver = maildir"
+	echo "mail_path = ~/Maildir"
+else
+	echo "mail_location = maildir:~/Maildir"
+fi
+
+if config_read_bool CMS_DOVECOT_VERSION_2_4; then
+	cat - <<EOF
+userdb passwd {
+  use_worker = yes
+}
+
+passdb pam {
+}
+EOF
+else
+	cat - <<EOF
+userdb {
+      driver = passwd
+}
+
+passdb {
+     args = %s
+     driver = pam
+}
+EOF
+fi
+
+cat - <<EOF
+protocols = "imap"
+
+namespace inbox {
+  inbox = yes
+
+  mailbox Trash {
+    auto = subscribe
+    special_use = \Trash
+  }
+  mailbox Sent {
+    auto = subscribe
+    special_use = \Sent
+  }
+  mailbox Drafts {
+    auto = subscribe
+    special_use = \Drafts
+  }
+  mailbox Spam {
+    auto = subscribe
+    special_use = \Junk
+  }
+  mailbox Archive {
+    auto = subscribe
+    special_use = \Archive
+  }
+}
+#create and autosubscribe to some default folders
+
+service auth {
+      unix_listener /var/spool/postfix/private/auth {
+      mode = 0660
+      user = postfix
+      group = postfix
+    }
+}
+EOF
+
+# NO SSL RN

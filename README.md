@@ -7,16 +7,16 @@ Sets of scripts to generate mailserver configuration and send it to a Linux mach
 It's mostly in order.
 
 - [ ] Set of scripts to generate a basic config
-  - [ ] Postfix configuration
-  - [ ] Dovecot configuration
+  - [x] Postfix configuration
+  - [x] Dovecot configuration
   - [ ] Web frontend (Apache or Nginx ...)
     - [ ] Roundcube
     - [ ] Autoconfig file
     - [ ] Auto SSL regen with Lets Encrypt
-  - [ ] Create DNS configuration (**named** format ?)
-  - [ ] OpenDKIM
+  - [x] Create DNS configuration (**named** format ?)
+  - [x] OpenDKIM
   - [ ] OpenDMARC
-  - [ ] SPF
+  - [x] SPF
 - [ ] Lets put some `menuconfig` magic in this !
 - [ ] Deploy target
   - [ ] Via SSH scripts

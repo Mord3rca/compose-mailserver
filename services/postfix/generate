@@ -1,0 +1,111 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo 'Not supposed to happen !'
+	exit 1
+} >&2
+
+source "${ROOTDIR}/tools/configreader"
+
+# Disabled, do nothing.
+config_read_bool CMS_POSTFIX_ENABLE || exit 0
+
+postfix_dir="${OUTDIR}/target/etc/postfix"
+mkdir -p "${postfix_dir}"
+
+exec >"${postfix_dir}/main.cf"
+
+cat - <<EOF
+compatibility_level = 3.9
+
+mydomain = ${CMS_DOMAIN_NAME}
+myhostname = mail.\$mydomain
+myorigin = \$mydomain
+
+smtpd_banner = \$myhostname ESMTP \$mail_name
+
+inet_protocols = all
+
+mynetworks_style = host
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+
+
+mydestination = \$myhostname, \$mydomain, localhost.\$mydomain, localhost
+
+mailbox_size_limit = 0
+
+mailbox_command = 
+
+alias_maps = hash:/etc/aliases
+
+alias_database = hash:/etc/aliases
+
+biff = no
+
+recipient_delimiter = +
+
+relayhost = 
+
+home_mailbox = Maildir/
+
+EOF
+
+if config_read_bool CMS_DOVECOT_ENABLE; then
+	cat - <<EOF
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = \$mydomain
+smtpd_relay_restrictions = permit_mynetworks permit_auth_destination permit_sasl_authenticated defer_unauth_destination
+EOF
+fi
+
+if config_read_bool CMS_OPENDKIM_ENABLE; then
+	cat - <<EOF
+smtpd_milters = inet:127.0.0.1:8891
+non_smtpd_milters = inet:127.0.0.1:8891
+milter_default_action = accept
+EOF
+fi
+
+
+exec >"${postfix_dir}/master.cf"
+
+cat - <<EOF
+smtp      inet  n       -       y       -       -       smtpd
+submission inet n       -       y       -       -       smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_tls_security_level=encrypt
+  -o smtpd_sasl_auth_enable=yes
+  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject
+pickup    unix  n       -       y       60      1       pickup
+cleanup   unix  n       -       y       -       0       cleanup
+qmgr      unix  n       -       n       300     1       qmgr
+tlsmgr    unix  -       -       y       1000?   1       tlsmgr
+rewrite   unix  -       -       y       -       -       trivial-rewrite
+bounce    unix  -       -       y       -       0       bounce
+defer     unix  -       -       y       -       0       bounce
+trace     unix  -       -       y       -       0       bounce
+verify    unix  -       -       y       -       1       verify
+flush     unix  n       -       y       1000?   0       flush
+proxymap  unix  -       -       n       -       -       proxymap
+proxywrite unix -       -       n       -       1       proxymap
+smtp      unix  -       -       y       -       -       smtp
+relay     unix  -       -       y       -       -       smtp
+        -o syslog_name=\${multi_instance_name?{\$multi_instance_name}:{postfix}}/\$service_name
+showq     unix  n       -       y       -       -       showq
+error     unix  -       -       y       -       -       error
+retry     unix  -       -       y       -       -       error
+discard   unix  -       -       y       -       -       discard
+local     unix  -       n       n       -       -       local
+virtual   unix  -       n       n       -       -       virtual
+lmtp      unix  -       -       y       -       -       lmtp
+anvil     unix  -       -       y       -       1       anvil
+scache    unix  -       -       y       -       1       scache
+postlog   unix-dgram n  -       n       -       1       postlogd
+EOF

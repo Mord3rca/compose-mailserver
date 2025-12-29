@@ -1,0 +1,66 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu
+
+[ ! -v WORKDIR ] && {
+	echo "Should be called with ROOTDIR script" >&2
+	exit 1
+}
+
+source "${ROOTDIR}/tools/configreader"
+source "${ROOTDIR}/tools/utils"
+
+# Disabled, do nothing.
+config_read_bool CMS_OPENDKIM_ENABLE || exit 0
+
+opendkim_dir="${OUTDIR}/target/etc/opendkim"
+opendkim_config_file="${OUTDIR}/target/etc/opendkim.conf"
+opendkim_key_dir="${opendkim_dir}/keys/${CMS_DOMAIN_NAME}"
+mkdir -p "${opendkim_key_dir}"
+
+# Create default RSA key
+openssl genrsa -out "${opendkim_key_dir}/default.private" 2048
+
+create_dns_entry 'default._domainkey.${CMS_DOMAIN_NAME}.' TXT \
+	"v=DKIM1;h=sha256;k=rsa;p=$(serialize_rsa_pubkey "${opendkim_key_dir}/default.private");"
+
+echo "default._domainkey.${CMS_DOMAIN_NAME} ${CMS_DOMAIN_NAME}:default:${opendkim_key_dir}/default.private" >"${opendkim_dir}/KeyTable"
+echo "*@${CMS_DOMAIN_NAME} default._domainkey.${CMS_DOMAIN_NAME}" >"${opendkim_dir}/SigningTable"
+
+exec >"${opendkim_dir}/TrustedHosts"
+
+cat - <<EOF
+127.0.0.1
+localhost
+mail.${CMS_SERVER_PUBLIC_IPv4}
+${CMS_DOMAIN_NAME}
+EOF
+
+exec >"${opendkim_config_file}"
+cat - <<EOF
+Syslog                  yes
+UMask                   007
+
+Canonicalization        relaxed/simple
+Mode                    sv
+SubDomains              no
+AutoRestart             yes
+Background              yes
+DNSTimeout              5
+SignatureAlgorithm      rsa-sha256
+
+SigningTable            refile:/etc/opendkim/SigningTable
+KeyTable                /etc/opendkim/KeyTable
+
+ExternalIgnoreList      /etc/opendkim/TrustedHosts
+InternalHosts           /etc/opendkim/TrustedHosts
+
+Socket                  inet:8891@localhost
+
+PidFile                 /var/run/opendkim/opendkim.pid
+OversignHeaders         From
+TrustAnchorFile         /usr/share/dns/root.key
+UserID                  opendkim
+EOF

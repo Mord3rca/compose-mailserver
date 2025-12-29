@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# BASH library to read config file
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+source "${ROOTDIR}/.config" || {
+	echo "WARN: ${ROOTDIR}/.config is not present"
+} >&2
+
+config_read_bool() {
+	local var="$1"
+	[ -v "${var}" ] && [ "${!var}" == 'y' ] || return 1
+}
+export -f config_read_bool
+
+config_read_string() {
+	local var="$1"
+	[ -v "${var}" ] && echo "${!var}" || return 1
+}
+export -f config_read_string
