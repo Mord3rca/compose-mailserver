@@ -12,7 +12,7 @@ set -eu -o pipefail
 source "${ROOTDIR}/tools/configreader"
 
 # Disabled, do nothing.
-config_read_bool CMS_DOVECOT_ENABLE || exit 0
+config_is_service_enable dovecot || exit 0
 
 dovecot_dir="${OUTDIR}/target/etc/dovecot/"
 mkdir -p "${dovecot_dir}"
