@@ -1,4 +1,5 @@
 # User config input
 .config
 # Output folder
+artifacts/
 out/

@@ -1,0 +1,17 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo "Please run with root dir script"
+	exit 1
+} >&2
+
+source "${ROOTDIR}/tools/configreader"
+
+config_is_packaging_enable archive || exit 0
+
+tar --group=root --owner=root \
+	-czf "${ARTIFACTSDIR}/cms-config-$(date -u +%s).tar.gz" -C "${OUTDIR}/target" .
