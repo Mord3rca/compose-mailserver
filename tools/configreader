@@ -6,6 +6,7 @@
 
 set -eu -o pipefail
 
+#shellcheck source=/dev/null
 source "${ROOTDIR}/.config" || {
 	echo "WARN: ${ROOTDIR}/.config is not present"
 } >&2

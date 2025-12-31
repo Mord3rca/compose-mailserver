@@ -1,7 +1,7 @@
 # -- OPENSSL
 serialize_rsa_pubkey() {
 	local pkey="${1}"
-	while read line; do
+	while read -r line; do
 		# Get rid of -----{BEGIN|END} PUBLIC KEY-----
 		if [[ ! "${line}" = ---* ]]; then
 			echo -n "${line}"
@@ -19,6 +19,6 @@ create_dns_entry() {
 	local type="${2}"
 	local val="${3}"
 
-	echo -e "${1}\t${2}\t${3}" >>"${dns_entries_file}"
+	echo -e "${name}\t${type}\t${val}" >>"${dns_entries_file}"
 }
 export -f create_dns_entry

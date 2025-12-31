@@ -9,14 +9,17 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
+#shellcheck source=/dev/null
 source "${ROOTDIR}/tools/configreader"
+#shellcheck source=/dev/null
 source "${ROOTDIR}/tools/utils"
 
 # Just put everything there.
+#shellcheck disable=SC2154
 create_dns_entry "${CMS_DOMAIN_NAME}." A "${CMS_SERVER_PUBLIC_IPv4}"
 create_dns_entry "mail.${CMS_DOMAIN_NAME}." CNAME "${CMS_DOMAIN_NAME}."
 
-create_dns_entry "${CMS_DOMAIN_NAME}." MX '1 ${CMS_DOMAIN_NAME}.'
+create_dns_entry "${CMS_DOMAIN_NAME}." MX "1 ${CMS_DOMAIN_NAME}."
 
 create_dns_entry "${CMS_DOMAIN_NAME}." TXT "v=spf1 a mx -all"
 
