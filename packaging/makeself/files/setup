@@ -1,0 +1,30 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+shopt -s nullglob
+
+[ ${UID} != 0 ] && {
+	echo "ERR: Please rexecute with root permission"
+	exit 1
+} >&2
+
+exec_all_script_in_dir() {
+	local directory="${1}"
+
+	for script in "${directory}/"*; do
+		echo "  Executing $(basename "${script}")..."
+		"./${script}"
+	done
+}
+
+echo '* Running pre-install script'
+exec_all_script_in_dir pre-install
+
+echo '* Copying configuration to root filesystem'
+cp -av target/* /
+
+echo '* Running post-install script'
+exec_all_script_in_dir post-install

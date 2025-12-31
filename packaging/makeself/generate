@@ -1,0 +1,29 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo "Please run with root dir script"
+	exit 1
+} >&2
+
+command -v makeself || {
+	echo "ERR: Please install makeself on your system"
+	exit 1
+} >&2
+
+#shellcheck source=/dev/null
+source "${ROOTDIR}/tools/configreader"
+
+config_is_packaging_enable makeself || exit 0
+
+mkdir -p "${OUTDIR}/"{pre,post}-install.d
+
+cp "${WORKDIR}/files/setup" "${OUTDIR}/"
+chmod +x "${OUTDIR}/setup"
+
+makeself --tar-extra '--group=root --owner=root' \
+	"${OUTDIR}" "${ARTIFACTSDIR}/cms-installer.run" \
+	'Mailserver Installer' ./setup

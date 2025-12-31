@@ -18,9 +18,9 @@ It's mostly in order.
   - [ ] OpenDMARC
   - [x] SPF
 - [ ] Lets put some `menuconfig` magic in this !
-- [ ] Deploy target
+- [x] Deploy target
   - [ ] Via SSH scripts
-  - [ ] Via self contained archive ?
+  - [x] Via self contained archive ?
   - [ ] Via Ansible ?
   - [ ] API to contact / edit DNS provider directly and update mail related DNS entries (opendkim, dmarc, ...)
   - [ ] Multiple target deploiement (Postfix, web frontend, etc may be on different servers)
