@@ -1,0 +1,18 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo 'Not supposed to happen !'
+	exit 1
+} >&2
+
+#shellcheck source=/dev/null
+source "${ROOTDIR}/tools/configreader"
+
+# Disabled, do nothing.
+config_is_service_enable ssl || exit 0
+
+install -D "${WORKDIR}/files/pre-install" "${OUTDIR}/pre-install.d/00-ssl-letsencrypt"
