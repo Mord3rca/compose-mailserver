@@ -12,11 +12,16 @@ set -eu -o pipefail
 #shellcheck source=/dev/null
 source "${ROOTDIR}/tools/configreader"
 
+#shellcheck source=/dev/null
+source "${ROOTDIR}/tools/utils"
+
 # Disabled, do nothing.
 config_is_service_enable postfix || exit 0
 
 postfix_dir="${OUTDIR}/target/etc/postfix"
 mkdir -p "${postfix_dir}"
+
+add_runtime_deps postfix
 
 exec >"${postfix_dir}/main.cf"
 

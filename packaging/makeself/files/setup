@@ -11,6 +11,14 @@ shopt -s nullglob
 	exit 1
 } >&2
 
+install_from_list() {
+	local list="${1}"
+
+	mapfile -t packages <"${list}"
+
+	apt install --yes "${packages[@]}" </dev/null
+}
+
 exec_all_script_in_dir() {
 	local directory="${1}"
 
@@ -20,8 +28,18 @@ exec_all_script_in_dir() {
 	done
 }
 
+[ -f "${PWD}/installer-deps-list" ] && {
+	echo '* Installing required packages to run this installer'
+	install_from_list installer-deps-list
+}
+
 echo '* Running pre-install script'
 exec_all_script_in_dir pre-install.d
+
+[ -f "${PWD}/runtime-deps-list" ] && {
+	echo '* Installing required software'
+	install_from_list runtime-deps-list
+}
 
 echo '* Copying configuration to root filesystem'
 cp -av target/* /

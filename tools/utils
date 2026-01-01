@@ -22,3 +22,15 @@ create_dns_entry() {
 	echo -e "${name}\t${type}\t${val}" >>"${dns_entries_file}"
 }
 export -f create_dns_entry
+
+# APT
+apt_installer_deps_file="${OUTDIR}/installer-deps-list"
+apt_runtime_deps_file="${OUTDIR}/runtime-deps-list"
+
+add_installer_deps() {
+	printf '%s\n' "${@}" >>"${apt_installer_deps_file}"
+}
+
+add_runtime_deps() {
+	printf '%s\n' "${@}" >>"${apt_runtime_deps_file}"
+}

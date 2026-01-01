@@ -22,6 +22,8 @@ opendkim_config_file="${OUTDIR}/target/etc/opendkim.conf"
 opendkim_key_dir="${opendkim_dir}/keys/${CMS_DOMAIN_NAME}"
 mkdir -p "${opendkim_key_dir}"
 
+add_runtime_deps opendkim
+
 # Create default RSA key
 openssl genrsa -out "${opendkim_key_dir}/default.private" 2048
 

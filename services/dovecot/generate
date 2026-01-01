@@ -12,11 +12,16 @@ set -eu -o pipefail
 #shellcheck source=/dev/null
 source "${ROOTDIR}/tools/configreader"
 
+#shellcheck source=/dev/null
+source "${ROOTDIR}/tools/utils"
+
 # Disabled, do nothing.
 config_is_service_enable dovecot || exit 0
 
 dovecot_dir="${OUTDIR}/target/etc/dovecot/"
 mkdir -p "${dovecot_dir}"
+
+add_runtime_deps dovecot-core dovecot-imapd
 
 exec >"${dovecot_dir}/dovecot.conf"
 
