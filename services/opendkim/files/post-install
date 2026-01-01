@@ -1,0 +1,3 @@
+#!/bin/bash
+
+chown opendkim: /etc/opendkim/keys/*/*.*

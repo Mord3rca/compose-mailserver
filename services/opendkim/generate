@@ -28,7 +28,7 @@ openssl genrsa -out "${opendkim_key_dir}/default.private" 2048
 create_dns_entry "default._domainkey.${CMS_DOMAIN_NAME}." TXT \
 	"v=DKIM1;h=sha256;k=rsa;p=$(serialize_rsa_pubkey "${opendkim_key_dir}/default.private");"
 
-echo "default._domainkey.${CMS_DOMAIN_NAME} ${CMS_DOMAIN_NAME}:default:${opendkim_key_dir}/default.private" >"${opendkim_dir}/KeyTable"
+echo "default._domainkey.${CMS_DOMAIN_NAME} ${CMS_DOMAIN_NAME}:default:${opendkim_key_dir##${OUTDIR}/target}/default.private" >"${opendkim_dir}/KeyTable"
 echo "*@${CMS_DOMAIN_NAME} default._domainkey.${CMS_DOMAIN_NAME}" >"${opendkim_dir}/SigningTable"
 
 exec >"${opendkim_dir}/TrustedHosts"
@@ -67,3 +67,5 @@ OversignHeaders         From
 TrustAnchorFile         /usr/share/dns/root.key
 UserID                  opendkim
 EOF
+
+install -D "${WORKDIR}/files/post-install" "${OUTDIR}/post-install.d/99-opendkim-perm"

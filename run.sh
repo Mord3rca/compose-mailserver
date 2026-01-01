@@ -19,19 +19,16 @@ run_script() {
 	( WORKDIR="$(dirname "${script}")" "${script}" )
 }
 
-scripts=(
-	"${ROOTDIR}/services/dnszone/generate"
-	"${ROOTDIR}/services/postfix/generate"
-	"${ROOTDIR}/services/dovecot/generate"
-	"${ROOTDIR}/services/opendkim/generate"
-)
 
+mapfile -t scripts < <(find "${ROOTDIR}/services" -name 'generate')
 for script in "${scripts[@]}"; do
 	run_script "${script}" || {
 		echo "ERR: Failed to run ${script}"
 		exit 1
 	} >&2
 done
+
+cp .config out/
 
 mapfile -t packaging < <(find "${ROOTDIR}/packaging" -name 'generate')
 for script in "${packaging[@]}"; do
