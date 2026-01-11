@@ -1,0 +1,50 @@
+obj ?= .
+
+HOSTCC ?= $(CC)
+HOSTPKG_CONFIG ?= pkg-config
+
+export HOSTPKG_CONFIG
+
+INCLUDE_DIRS := -I. -I$(obj) -Iinclude
+
+common_objects := confdata.o expr.o lexer.lex.o menu.o preprocess.o symbol.o util.o
+lxdialog_objects := lxdialog/checklist.o lxdialog/inputbox.o lxdialog/menubox.o lxdialog/textbox.o lxdialog/util.o lxdialog/yesno.o
+
+conf_objects := conf.o $(common_objects)
+mconf_objects := mconf.o mnconf-common.o $(common_objects) $(lxdialog_objects)
+
+.PHONY += all clean
+all: $(obj)/conf $(obj)/mconf
+
+clean:
+	$(RM) $(conf_objects) $(common_objects) $(lxdialog_objects) $(mconf_objects)
+
+$(obj):
+	mkdir -p $@
+
+$(obj)/lxdialog:
+	mkdir -p $@
+
+$(obj)/%conf-cflags $(obj)/%conf-libs: $(obj)
+	./$*conf-cfg.sh $(obj)/$*conf-{cflags,libs}
+
+$(obj)/parser.tab.h: parser.y $(obj)
+	$(YACC) $(YFLAGS) -o $@ $<
+
+$(obj)/lexer.lex.c: lexer.l $(obj)/parser.tab.h
+	$(LEX) $(LFLAGS) -o $@ $<
+
+$(obj)/%.o: %.c $(obj)/mconf-cflags
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(file <$(obj)/mconf-cflags) $(INCLUDE_DIRS) -c -o $@ $<
+
+$(obj)/lxdialog/%.o: lxdialog/%.c $(obj)/lxdialog
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(INCLUDE_DIRS) -c -o $@ $<
+
+$(obj)/lexer.lex.o: $(obj)/lexer.lex.c $(obj)/parser.tab.h
+	$(CC) $(CPPFLAGS) $(CFLAGS) -DYYDEBUG $(INCLUDE_DIRS) -c -o $@ $<
+
+$(obj)/conf: $(addprefix $(obj)/,$(conf_objects))
+	$(CC) $(CPPFLAGS) $(LDFLAGS) -o $@ $^
+
+$(obj)/mconf: $(addprefix $(obj)/,$(mconf_objects))
+	$(CC) $(CPPFLAGS) $(LDFLAGS) $(file <$(obj)/mconf-libs) -o $@ $^
