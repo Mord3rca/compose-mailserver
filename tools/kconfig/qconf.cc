@@ -1509,7 +1509,6 @@ bool ConfigMainWindow::saveConfig(void)
 		QMessageBox::information(this, "qconf", "Unable to save configuration!");
 		return false;
 	}
-	conf_write_autoconf(0);
 
 	return true;
 }
@@ -1525,7 +1524,6 @@ void ConfigMainWindow::saveConfigAs(void)
 	if (conf_write(str.toLocal8Bit().constData())) {
 		QMessageBox::information(this, "qconf", "Unable to save configuration!");
 	}
-	conf_write_autoconf(0);
 
 	configname = str;
 }
