@@ -1,0 +1,6 @@
+config PACKAGING_MAKESELF
+	bool "makeself"
+	default n
+	help
+	  A more advanced archive which will configure / install everything on the server
+	  makeself need to be installed on the host to use this.

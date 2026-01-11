@@ -1,0 +1,16 @@
+mainmenu "Compose Mailserver Configuration"
+
+config DOMAIN_NAME
+	string "Domain Name"
+	default "example.net"
+	help
+	  Domain name of the mailserver
+
+config SERVER_PUBLIC_IPv4
+	string "Public IPv4 Address"
+	default "0.0.0.0"
+	help
+	  Server's public IPv4 addr
+
+source "services/Config"
+source "packaging/Config"

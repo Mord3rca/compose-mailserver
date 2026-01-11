@@ -1,0 +1,6 @@
+menu "Outputs"
+
+source "packaging/archive/Config"
+source "packaging/makeself/Config"
+
+endmenu

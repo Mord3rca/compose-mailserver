@@ -1,0 +1,5 @@
+config POSTFIX_ENABLE
+	bool "Postfix"
+	default n
+	help
+	  Configure Postfix

@@ -17,7 +17,7 @@ It's mostly in order.
   - [x] OpenDKIM
   - [ ] OpenDMARC
   - [x] SPF
-- [ ] Lets put some `menuconfig` magic in this !
+- [x] Lets put some `menuconfig` magic in this !
 - [x] Deploy target
   - [ ] Via SSH scripts
   - [x] Via self contained archive ?

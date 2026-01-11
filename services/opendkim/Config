@@ -1,0 +1,5 @@
+config OPENDKIM_ENABLE
+	bool "OpenDKIM"
+	default n
+	help
+	  Configure OpenDKIM

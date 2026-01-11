@@ -1,0 +1,15 @@
+config DOVECOT_ENABLE
+	bool "Dovecot"
+	default n
+	help
+	  Enable dovecot
+
+if DOVECOT_ENABLE
+
+config DOVECOT_VERSION_2_4
+	bool "Dovecot version>=2.4"
+	default n
+	help
+	  Generate configuration file for dovecot >= 2.4
+
+endif

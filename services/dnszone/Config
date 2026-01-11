@@ -1,0 +1,5 @@
+config DNSZONE_ENABLE
+	bool "DNS Zone"
+	default y
+	help
+	  Create dns_entries files to list required DNS entries

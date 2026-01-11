@@ -1,0 +1,8 @@
+config PACKAGING_ARCHIVE
+	bool "Archive"
+	default y
+	help
+	  Create a tarball with the configuration
+	  This tarball will contains all configuration file own by root:root
+	  no matter the right ownership.
+	  Also, it wont create any required users or install required packages.

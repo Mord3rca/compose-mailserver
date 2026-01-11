@@ -1,0 +1,13 @@
+config SSL_ENABLE
+	bool "SSL"
+	default n
+	help
+	  Enable SSL configuration
+
+if SSL_ENABLE
+config SSL_PROVIDER
+	string "SSL Provider"
+	default "letsencrypt"
+	help
+	  Set SSL provider
+endif
