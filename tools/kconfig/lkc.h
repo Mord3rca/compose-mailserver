@@ -21,7 +21,7 @@ extern "C" {
 #define SRCTREE "srctree"
 
 #ifndef CONFIG_
-#define CONFIG_ "CONFIG_"
+#define CONFIG_ "CMS_"
 #endif
 static inline const char *CONFIG_prefix(void)
 {
