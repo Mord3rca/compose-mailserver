@@ -1,0 +1,11 @@
+serialize_rsa_pubkey() {
+	local pkey="${1}"
+	while read -r line; do
+		# Get rid of -----{BEGIN|END} PUBLIC KEY-----
+		if [[ ! "${line}" = ---* ]]; then
+			echo -n "${line}"
+		fi
+	done < <(openssl rsa -in "${pkey}" -pubout -out - 2>/dev/null)
+	echo
+}
+export -f serialize_rsa_pubkey

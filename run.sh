@@ -13,10 +13,10 @@ export ARTIFACTSDIR
 rm -rf "${OUTDIR}"
 mkdir -p "${OUTDIR}" "${ARTIFACTSDIR}"
 
-source "tools/cleanup"
-source "tools/configreader"
-source "tools/utils"
-source "tools/package-manager"
+while read -r src; do
+	# shellcheck source=/dev/null
+	source "${src}"
+done < <(find tools -maxdepth 1 -type f | sort)
 
 run_script() {
 	local script="${1}"
