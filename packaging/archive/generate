@@ -9,7 +9,5 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
-config_is_packaging_enable archive || exit 0
-
 tar --group=root --owner=root \
 	-czf "${ARTIFACTSDIR}/cms-config-$(date -u +%s).tar.gz" -C "${OUTDIR}/target" .

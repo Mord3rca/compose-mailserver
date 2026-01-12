@@ -9,9 +9,6 @@ set -eu
 	exit 1
 }
 
-# Disabled, do nothing.
-config_is_service_enable opendkim || exit 0
-
 opendkim_dir="${OUTDIR}/target/etc/opendkim"
 opendkim_config_file="${OUTDIR}/target/etc/opendkim.conf"
 opendkim_key_dir="${opendkim_dir}/keys/${CMS_DOMAIN_NAME}"

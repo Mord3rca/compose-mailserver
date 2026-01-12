@@ -21,25 +21,29 @@ run_script() {
 
 	(
 		export WORKDIR="$(dirname "${script}")"
+		#shellcheck source=/dev/null
 		source "${script}"
 	)
 }
 
+run_scripts() {
+	local directory="${1}"
+	local ccallback="${2:-true}"
+	local name scripts
 
-mapfile -t scripts < <(find "${ROOTDIR}/services" -name 'generate')
-for script in "${scripts[@]}"; do
-	run_script "${script}" || {
-		echo "ERR: Failed to run ${script}"
-		exit 1
-	} >&2
-done
+	mapfile -t scripts < <(find "${directory}" -name 'generate')
+	for script in "${scripts[@]}"; do
+		IFS=/ read -r name _ <<<"${script##${directory}/}"
+		"${ccallback}" "${name}" || continue
+		run_script "${script}" || {
+			echo "ERR: Failed to run ${script}"
+			exit 1
+		} >&2
+	done
+}
+
+run_scripts "${ROOTDIR}/services" config_is_service_enable
 
 cp .config out/
 
-mapfile -t packaging < <(find "${ROOTDIR}/packaging" -name 'generate')
-for script in "${packaging[@]}"; do
-	run_script "${script}" || {
-		echo "ERR: Failed to run packaging script (${script})"
-		exit 1
-	} >&2
-done
+run_scripts "${ROOTDIR}/packaging" config_is_packaging_enable

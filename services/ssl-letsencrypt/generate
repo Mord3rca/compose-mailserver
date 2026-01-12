@@ -9,9 +9,6 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
-# Disabled, do nothing.
-config_is_service_enable ssl || exit 0
-
 add_installer_deps certbot
 
 install -D "${WORKDIR}/files/pre-install" "${OUTDIR}/pre-install.d/00-ssl-letsencrypt"

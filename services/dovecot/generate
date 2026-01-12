@@ -9,9 +9,6 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
-# Disabled, do nothing.
-config_is_service_enable dovecot || exit 0
-
 dovecot_dir="${OUTDIR}/target/etc/dovecot/"
 mkdir -p "${dovecot_dir}"
 
