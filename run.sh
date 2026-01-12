@@ -16,6 +16,7 @@ mkdir -p "${OUTDIR}" "${ARTIFACTSDIR}"
 source "tools/cleanup"
 source "tools/configreader"
 source "tools/utils"
+source "tools/package-manager"
 
 run_script() {
 	local script="${1}"
@@ -46,5 +47,7 @@ run_scripts() {
 run_scripts "${ROOTDIR}/services" config_is_service_enable
 
 cp .config out/
+
+package_manager_finalize
 
 run_scripts "${ROOTDIR}/packaging" config_is_packaging_enable

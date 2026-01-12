@@ -1,0 +1,26 @@
+apt_installer_deps_file="${OUTDIR}/installer-deps-list"
+apt_runtime_deps_file="${OUTDIR}/runtime-deps-list"
+
+installer_tempfile="$(mktemp --tmpdir pm-installer-XXXXXX)"
+runtime_tempfile="$(mktemp --tmpdir pm-runtime-XXXXXX)"
+export installer_tempfile runtime_tempfile
+
+add_installer_deps() {
+	printf '%s\n' "${@}" >>"${installer_tempfile}"
+}
+export -f add_installer_deps
+
+add_runtime_deps() {
+	printf '%s\n' "${@}" >>"${runtime_tempfile}"
+}
+export -f add_runtime_deps
+
+package_manager_finalize() {
+	sort -u "${installer_tempfile}" >"${apt_installer_deps_file}"
+	sort -u "${runtime_tempfile}" >"${apt_runtime_deps_file}"
+}
+export -f package_manager_finalize
+
+package_manager_gcleanup() {
+	rm -f "${installer_tempfile}" "${runtime_tempfile}"
+}
