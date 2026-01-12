@@ -1,0 +1,9 @@
+global_cleanup() {
+	local err=$?
+
+	while read -r _ _ func; do
+		[[ "${func}" == *_gcleanup ]] && "${func}"
+	done < <(declare -F)
+	exit "$err"
+}
+trap global_cleanup EXIT

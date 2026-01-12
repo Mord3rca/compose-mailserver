@@ -13,6 +13,7 @@ export ARTIFACTSDIR
 rm -rf "${OUTDIR}"
 mkdir -p "${OUTDIR}" "${ARTIFACTSDIR}"
 
+source "tools/cleanup"
 source "tools/configreader"
 source "tools/utils"
 
