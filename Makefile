@@ -1,4 +1,4 @@
-.PHONY += all menuconfig
+.PHONY += all clean menuconfig
 
 all: .config
 	./run.sh
@@ -8,6 +8,9 @@ all: .config
 	@echo 'please use `make menuconfig` first and save your configuration' >&2
 	@echo 'then, rerun `make` to generate outputs files.' >&2
 	@exit 1
+
+clean:
+	$(RM) -r artifacts/ out/
 
 tools/kconfig/build/%conf:
 	+cd tools/kconfig/ && make obj=build -f Makefile.standalone
