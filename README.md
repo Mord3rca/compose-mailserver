@@ -2,6 +2,14 @@
 
 Sets of scripts to generate mailserver configuration and send it to a Linux machine.
 
+## Usage
+
+Use `make menuconfig` to create your mailserver configuration.
+
+Once it is done, just run `make` (or call `./run.sh` directly) to generate all configuration files
+
+If you have selected the makeself output, send it to your server and run it.
+
 ## TODO
 
 It's mostly in order.
@@ -13,25 +21,27 @@ It's mostly in order.
     - [ ] Roundcube
     - [ ] Autoconfig file
     - [ ] Auto SSL regen with Lets Encrypt
-  - [x] Create DNS configuration (**named** format ?)
+  - [x] List DNS entries required
   - [x] OpenDKIM
   - [ ] OpenDMARC
   - [x] SPF
 - [x] Lets put some `menuconfig` magic in this !
+- [ ] Defconfig
+  - [ ] Openrelay
+  - [ ] Postfix / Dovecot minimal
+  - [ ] Postfix / Dovecot w/ web frontend
 - [x] Deploy target
-  - [ ] Via SSH scripts
   - [x] Via self contained archive ?
   - [ ] Via Ansible ?
-  - [ ] API to contact / edit DNS provider directly and update mail related DNS entries (opendkim, dmarc, ...)
-  - [ ] Multiple target deploiement (Postfix, web frontend, etc may be on different servers)
+  - [ ] API to contact / edit DNS provider directly
 - [ ] Unit tests / stylecheck & github workflow
 - [ ] Integrate some alternatives / more options
   - [ ] SpamAssassin
   - [ ] Squirrel Mail
   - [ ] Cyrus IMAP
 - [ ] Client testing
-- [ ] Create a tested set of defconfig
-- [ ] Docker integration ?
+- [ ] Regulary test a subset of defconfigs provided
+- [ ] Docker integration
 
 ## Contribution
 
