@@ -9,15 +9,13 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
+config_is_packaging_enable makeself || exit 0
+
 command -v makeself || {
 	echo "ERR: Please install makeself on your system"
 	exit 1
 } >&2
 
-#shellcheck source=/dev/null
-source "${ROOTDIR}/tools/configreader"
-
-config_is_packaging_enable makeself || exit 0
 
 mkdir -p "${OUTDIR}/"{pre,post}-install.d
 

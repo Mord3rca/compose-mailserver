@@ -13,10 +13,16 @@ export ARTIFACTSDIR
 rm -rf "${OUTDIR}"
 mkdir -p "${OUTDIR}" "${ARTIFACTSDIR}"
 
+source "tools/configreader"
+source "tools/utils"
+
 run_script() {
 	local script="${1}"
 
-	( WORKDIR="$(dirname "${script}")" "${script}" )
+	(
+		export WORKDIR="$(dirname "${script}")"
+		source "${script}"
+	)
 }
 
 

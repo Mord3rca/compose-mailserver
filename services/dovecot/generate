@@ -9,12 +9,6 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
-#shellcheck source=/dev/null
-source "${ROOTDIR}/tools/configreader"
-
-#shellcheck source=/dev/null
-source "${ROOTDIR}/tools/utils"
-
 # Disabled, do nothing.
 config_is_service_enable dovecot || exit 0
 

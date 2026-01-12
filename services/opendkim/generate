@@ -9,11 +9,6 @@ set -eu
 	exit 1
 }
 
-#shellcheck source=/dev/null
-source "${ROOTDIR}/tools/configreader"
-#shellcheck source=/dev/null
-source "${ROOTDIR}/tools/utils"
-
 # Disabled, do nothing.
 config_is_service_enable opendkim || exit 0
 
