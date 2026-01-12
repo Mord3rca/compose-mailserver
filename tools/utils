@@ -19,6 +19,9 @@ create_dns_entry() {
 	local type="${2}"
 	local val="${3}"
 
+	# Do nothing if DNS Zone is disabled
+	config_is_service_enable dnszone || return 0
+
 	echo -e "${name}\t${type}\t${val}" >>"${dns_entries_file}"
 }
 export -f create_dns_entry
