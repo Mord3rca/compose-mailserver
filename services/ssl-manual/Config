@@ -1,0 +1,15 @@
+if SSL_MANUAL_ENABLE
+
+config SSL_MANUAL_CERT_PATH
+	string "SSL Cert Path"
+	default "/etc/ssl/private/cert.pem"
+	help
+	  On host path of cert / fullchain file
+
+config SSL_MANUAL_KEY_PATH
+	string "SSL Key Path"
+	default "/etc/ssl/private/key.pem"
+	help
+	  On host path of key file
+
+endif # SSL_MANUAL_ENABLE

@@ -1,0 +1,9 @@
+ssl_get_cert_path() {
+	echo "${CMS_SSL_MANUAL_CERT_PATH}"
+}
+export -f ssl_get_cert_path
+
+ssl_get_key_path() {
+	echo "${CMS_SSL_MANUAL_KEY_PATH}"
+}
+export -f ssl_get_key_path

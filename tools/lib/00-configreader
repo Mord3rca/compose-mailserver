@@ -31,14 +31,14 @@ config_is_service_enable() {
 export -f config_is_service_enable
 
 config_is_packaging_enable() {
-	local packaging_name="${1}"
+	local packaging_name="${1//-/_}"
 
 	config_read_bool "CMS_PACKAGING_${packaging_name^^}"
 }
 export -f config_is_packaging_enable
 
 config_is_milter_enable() {
-	local milter_name="${1}"
+	local milter_name="${1//-/_}"
 
 	config_read_bool "CMS_MILTERS_${milter_name^^}_ENABLE"
 }

@@ -9,3 +9,5 @@ serialize_rsa_pubkey() {
 	echo
 }
 export -f serialize_rsa_pubkey
+
+source "$(dirname "${BASH_SOURCE[0]}")/ssl.d/${CMS_SSL_PROVIDER}"

@@ -1,0 +1,34 @@
+menuconfig SSL_ENABLE
+	bool "SSL"
+	default y
+	help
+	  Allow SSL configuration for all services
+
+if SSL_ENABLE
+
+choice
+	prompt "SSL Provider"
+	default SSL_LETSENCRYPT_ENABLE
+	help
+	  Select the SSL provider
+
+config SSL_LETSENCRYPT_ENABLE
+	bool "letsencrypt"
+	help
+	  Use certbot to configure SSL on host
+
+config SSL_MANUAL_ENABLE
+	bool "manual"
+	help
+	  Set cert/key path by hand
+
+endchoice
+
+config SSL_PROVIDER
+	string
+	default "letsencrypt" if SSL_LETSENCRYPT_ENABLE
+	default "manual" if SSL_MANUAL_ENABLE
+
+source "services/ssl-manual/Config"
+
+endif # SSL_ENABLE

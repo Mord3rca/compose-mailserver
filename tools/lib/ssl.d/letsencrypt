@@ -1,0 +1,9 @@
+ssl_get_cert_path() {
+	echo "/etc/letsencrypt/live/mail.${CMS_DOMAIN_NAME}/fullchain.pem"
+}
+export -f ssl_get_cert_path
+
+ssl_get_key_path() {
+	echo "/etc/letsencrypt/live/mail.${CMS_DOMAIN_NAME}/privkey.pem"
+}
+export -f ssl_get_key_path
