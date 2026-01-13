@@ -1,4 +1,4 @@
-config OPENDKIM_ENABLE
+config MILTERS_OPENDKIM_ENABLE
 	bool "OpenDKIM"
 	default n
 	help
