@@ -16,7 +16,7 @@ install_from_list() {
 
 	mapfile -t packages <"${list}"
 
-	apt install --yes "${packages[@]}" </dev/null
+	DEBIAN_FRONTEND=noninteractive apt install --yes --quiet "${packages[@]}"
 }
 
 exec_all_script_in_dir() {
