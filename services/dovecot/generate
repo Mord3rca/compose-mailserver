@@ -95,13 +95,12 @@ service auth {
 EOF
 
 if config_is_service_enable ssl; then
-	ssl_cert_path="/etc/letsencrypt/live/mail.${CMS_DOMAIN_NAME}"
 	echo 'ssl = required'
 	if config_read_bool CMS_DOVECOT_VERSION_2_4; then
-		echo "ssl_server_cert_file = ${ssl_cert_path}/fullchain.pem"
-		echo "ssl_server_key_file = ${ssl_cert_path}/privkey.pem"
+		echo "ssl_server_cert_file = $(ssl_get_cert_path)"
+		echo "ssl_server_key_file = $(ssl_get_key_path)"
 	else
-		echo "ssl_cert = <${ssl_cert_path}/fullchain.pem"
-		echo "ssl_key = <${ssl_cert_path}/privkey.pem"
+		echo "ssl_cert = <$(ssl_get_cert_path)"
+		echo "ssl_key = <$(ssl_get_key_path)"
 	fi
 fi

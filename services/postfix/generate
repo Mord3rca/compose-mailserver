@@ -54,8 +54,8 @@ EOF
 # Currently only one SSL provider
 if config_is_service_enable ssl; then
 	cat - <<EOF
-smtpd_tls_cert_file = /etc/letsencrypt/live/mail.${CMS_DOMAIN_NAME}/fullchain.pem
-smtpd_tls_key_file = /etc/letsencrypt/live/mail.${CMS_DOMAIN_NAME}/privkey.pem
+smtpd_tls_cert_file = $(ssl_get_cert_path)
+smtpd_tls_key_file = $(ssl_get_key_path)
 smtpd_tls_security_level = encrypt
 smtp_tls_security_level = encrypt
 smtpd_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
