@@ -36,3 +36,10 @@ config_is_packaging_enable() {
 	config_read_bool "CMS_PACKAGING_${packaging_name^^}"
 }
 export -f config_is_packaging_enable
+
+config_is_milter_enable() {
+	local milter_name="${1}"
+
+	config_read_bool "CMS_MILTERS_${milter_name^^}_ENABLE"
+}
+export -f config_is_milter_enable

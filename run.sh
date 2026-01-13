@@ -44,6 +44,7 @@ run_scripts() {
 	done
 }
 
+run_scripts "${ROOTDIR}/milters" config_is_milter_enable
 run_scripts "${ROOTDIR}/services" config_is_service_enable
 
 cp .config out/

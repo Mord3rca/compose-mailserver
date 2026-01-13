@@ -15,4 +15,5 @@ config SERVER_PUBLIC_IPv4
 endmenu
 
 source "services/Config"
+source "milters/Config"
 source "packaging/Config"
