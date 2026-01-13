@@ -1,5 +1,5 @@
 config MILTERS_OPENDMARC_ENABLE
-	bool "opendmarc"
+	bool "OpenDMARC"
 	default n
 	help
 	  Enable OpenDMARC milter configuration

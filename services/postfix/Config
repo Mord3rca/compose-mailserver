@@ -2,4 +2,6 @@ config POSTFIX_ENABLE
 	bool "Postfix"
 	default n
 	help
-	  Configure Postfix
+	  Use postfix MTA, a widely-used alternative to Sendmail.
+
+	  Postfix attempts to be fast, easy to administer, and secure. The outside has a definite Sendmail-ish flavor, but the inside is completely different.

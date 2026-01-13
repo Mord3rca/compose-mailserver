@@ -1,6 +1,10 @@
 config PACKAGING_MAKESELF
-	bool "makeself"
+	bool "Makeself"
 	default n
 	help
-	  A more advanced archive which will configure / install everything on the server
-	  makeself need to be installed on the host to use this.
+	  A more advanced archive which will:
+	    * Install dependencies
+	    * Install configuration
+	    * Fix required permissions
+	  Run it only on the target server and reboot once it is done.
+	  /!\ makeself need to be installed on the host to use this. /!\

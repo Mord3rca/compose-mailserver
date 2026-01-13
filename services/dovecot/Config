@@ -2,7 +2,7 @@ config DOVECOT_ENABLE
 	bool "Dovecot"
 	default n
 	help
-	  Enable dovecot
+	  Enable dovecot, a fast and secure IMAP / POP3 server
 
 if DOVECOT_ENABLE
 

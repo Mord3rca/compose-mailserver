@@ -1,5 +1,5 @@
 config PACKAGING_ARCHIVE
-	bool "Archive"
+	bool "Tarball"
 	default y
 	help
 	  Create a tarball with the configuration
