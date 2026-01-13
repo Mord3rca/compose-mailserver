@@ -33,7 +33,7 @@ run_scripts() {
 	local ccallback="${2:-true}"
 	local name scripts
 
-	mapfile -t scripts < <(find "${directory}" -name 'generate')
+	mapfile -t scripts < <(find "${directory}" -name 'generate' | sort)
 	for script in "${scripts[@]}"; do
 		IFS=/ read -r name _ <<<"${script##${directory}/}"
 		"${ccallback}" "${name}" || continue

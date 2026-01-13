@@ -1,0 +1,17 @@
+milter_workfile="$(mktemp --tmpdir cms-milters-XXXXXX)"
+
+milter_gcleanup() {
+	rm -f "${milter_workfile}"
+}
+
+milter_register() {
+	local milter="${1}"
+
+	echo "${milter}" >>"${milter_workfile}"
+}
+
+milter_get_list() {
+	while read -r milter; do
+		echo -n "${milter} "
+	done <"${milter_workfile}"
+}

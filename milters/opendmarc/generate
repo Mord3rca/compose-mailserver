@@ -27,3 +27,5 @@ UMask 0002
 
 UserID opendmarc
 EOF
+
+milter_register inet:127.0.0.1:54321

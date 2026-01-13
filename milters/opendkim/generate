@@ -63,3 +63,5 @@ UserID                  opendkim
 EOF
 
 install -D "${WORKDIR}/files/post-install" "${OUTDIR}/post-install.d/99-opendkim-perm"
+
+milter_register inet:127.0.0.1:8891

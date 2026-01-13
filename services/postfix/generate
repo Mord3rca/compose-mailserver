@@ -76,10 +76,12 @@ smtpd_relay_restrictions = permit_mynetworks permit_auth_destination permit_sasl
 EOF
 fi
 
-if config_is_service_enable opendkim; then
+milter_list=$(milter_get_list)
+
+if [ -n "${milter_list}" ]; then
 	cat - <<EOF
-smtpd_milters = inet:127.0.0.1:8891
-non_smtpd_milters = inet:127.0.0.1:8891
+smtpd_milters = ${milter_list}
+non_smtpd_milters = ${milter_list}
 milter_default_action = accept
 EOF
 fi
