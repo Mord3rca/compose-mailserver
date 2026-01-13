@@ -16,7 +16,7 @@ mkdir -p "${OUTDIR}" "${ARTIFACTSDIR}"
 while read -r src; do
 	# shellcheck source=/dev/null
 	source "${src}"
-done < <(find tools -maxdepth 1 -type f | sort)
+done < <(find tools/lib -maxdepth 1 -type f | sort)
 
 run_script() {
 	local script="${1}"
