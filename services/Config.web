@@ -1,0 +1,5 @@
+menu "Web Frontend"
+
+source "services/web-roundcube/Config"
+
+endmenu

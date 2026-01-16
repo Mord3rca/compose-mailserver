@@ -17,3 +17,4 @@ endmenu
 source "services/Config"
 source "milters/Config"
 source "packaging/Config"
+source "services/Config.web"

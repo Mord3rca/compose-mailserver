@@ -1,0 +1,44 @@
+config WEB_ROUNDCUBE_ENABLE
+	bool "Roundcube"
+	default n
+	help
+	  Install & Configure Roundcube
+	  Roundcube is a web-based IMAP client written in PHP / Javascript
+
+if WEB_ROUNDCUBE_ENABLE
+
+config WEB_ROUNDCUBE_DATABASE_CONNECTOR
+	string "Database connection"
+	default "sqlite:///./db.sqlite?mode=0640"
+	help
+	  URI used to connect to Roundcube (see Roundcube 'db_dsnw' config key)
+	  Seems to be relative to /var/lib/roundcube
+
+	  More info here: https://github.com/roundcube/roundcubemail/wiki/Configuration#database-connection
+
+config WEB_ROUNDCUBE_AUTOCONFIG
+	bool "Autoconfig"
+	default n
+	default y if DOVECOT_ENABLE || POSTFIX_ENABLE
+	help
+	  Automatic configuration based on your Postfix or Dovecot setup
+
+if ! WEB_ROUNDCUBE_AUTOCONFIG
+
+config WEB_ROUNDCUBE_IMAP_HOST
+	string "IMAP host"
+	default ""
+	help
+	  IMAP Host configuration string (see Roundcube 'imap_host' config key)
+	  More info here: https://github.com/roundcube/roundcubemail/wiki/Configuration#imap-server-connection
+
+config WEB_ROUNDCUBE_SMTP_HOST
+	string "SMTP host"
+	default ""
+	help
+	  SMTP Host configuration string (see Roundcube 'smtp_host' config key)
+	  More info here: https://github.com/roundcube/roundcubemail/wiki/Configuration#sending-messages-via-smtp
+
+endif # WEB_ROUNDCUBE_AUTOCONFIG
+
+endif # WEB_ROUNDCUBE_ENABLE

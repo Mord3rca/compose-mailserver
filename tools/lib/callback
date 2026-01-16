@@ -1,0 +1,23 @@
+
+_callback_get_list() {
+	local type="${1}"
+	while read -r _ _ func; do
+		[[ "${func}" == *"_${type}" ]] && echo "${func}"
+	done < <(declare -F)
+}
+
+callback_run_all() {
+	local type="${1}"
+	for f in $(_callback_get_list "${type}"); do
+		"${f}"
+	done
+}
+
+# Global cleanup callback...
+# But avoid to name it with gcleanup at the end or it will loop again & again.
+_callback_on_exit() {
+	local err=$?
+	callback_run_all gcleanup
+	exit "$err"
+}
+trap '_callback_on_exit' EXIT

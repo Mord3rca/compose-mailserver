@@ -1,0 +1,10 @@
+join() {
+	local delimiter="${1}"
+	shift
+
+	while [ "${#}" -gt 0 ]; do
+		echo -n "${1}"
+		[ "${#}" -eq 1 ] || echo -n "${delimiter}"
+		shift
+	done
+}

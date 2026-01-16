@@ -1,0 +1,83 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo "WORKDIR not set"
+	exit 1
+} >&2
+
+_get_roundcube_db_type() {
+	IFS=':' read -r scheme _ <<<"${CMS_WEB_ROUNDCUBE_DATABASE_CONNECTOR}"
+
+	case "${scheme}" in
+	sqlite|pgsql|mysql)
+		echo "${scheme}"
+		;;
+	*)
+		echo "ERR: web-roundcube - Unknown db type (${scheme})" >&2
+		exit 1
+		;;
+	esac
+}
+
+_ROUNDCUBE_ADD_DEPS=()
+_roundcube_finalize(){ :; }
+
+# shellcheck source=/dev/null
+source "${WORKDIR}/db-$(_get_roundcube_db_type)"
+
+roundcube_config_dir="${OUTDIR}/target/etc/roundcube/"
+apache_site_available_dir="${OUTDIR}/target/etc/apache2/sites-available/"
+
+mkdir -p "${roundcube_config_dir}" "${apache_site_available_dir}"
+
+add_runtime_deps roundcube "${_ROUNDCUBE_ADD_DEPS[@]}"
+
+exec >"${roundcube_config_dir}/config.inc.php"
+
+cat - << EOF
+<?php
+
+\$config = [];
+
+\$config['db_dsnw'] = '${CMS_WEB_ROUNDCUBE_DATABASE_CONNECTOR}'
+
+\$config['smtp_user'] = '%u';
+
+\$config['smtp_pass'] = '%p';
+
+\$config['support_url'] = '';
+
+\$config['product_name'] = 'Roundcube Webmail';
+
+\$config['des_key'] = '$(openssl rand -hex 12)';
+
+\$config['plugins'] = [];
+
+\$config['skin'] = 'elastic';
+
+\$config['enable_spellcheck'] = false;
+
+\$config['mail_domain'] = '${CMS_DOMAIN_NAME}';
+EOF
+
+if ! config_read_bool CMS_WEB_ROUNDCUBE_AUTOCONFIG; then
+	cat - <<EOF
+\$config['imap_host'] = ["${CMS_WEB_ROUNDCUBE_IMAP_HOST}"];
+
+\$config['smtp_host'] = '${CMS_WEB_ROUNDCUBE_SMTP_HOST}';
+EOF
+else
+	cat - <<EOF
+\$config['imap_host'] = ["ssl://mail.${CMS_DOMAIN_NAME}:993"];
+
+\$config['smtp_host'] = 'tls://mail.${CMS_DOMAIN_NAME}:587';
+EOF
+fi
+
+install_apache_vhost roundcube-mail
+
+_roundcube_finalize

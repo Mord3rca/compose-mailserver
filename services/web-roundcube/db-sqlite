@@ -1,0 +1,5 @@
+_ROUNDCUBE_ADD_DEPS=( roundcube-sqlite3 )
+
+_roundcube_finalize() {
+	install -D "${FILESDIR}/sqlite-post-install" "${OUTDIR}/post-install.d/50-roundcube-sqlite"
+}

@@ -1,0 +1,4 @@
+#!/bin/bash
+
+a2ensite roundcube-mail.conf
+systemctl reload apache2

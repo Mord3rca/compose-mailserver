@@ -22,7 +22,9 @@ run_script() {
 	local script="${1}"
 
 	(
-		export WORKDIR="$(dirname "${script}")"
+		export SCRIPTDIR="$(dirname "${script}")"
+		export FILESDIR="${SCRIPTDIR}/files"
+		export WORKDIR="${SCRIPTDIR}"
 		#shellcheck source=/dev/null
 		source "${script}"
 	)
@@ -44,11 +46,14 @@ run_scripts() {
 	done
 }
 
+main_finalize() {
+	cp .config out/
+}
+
 run_scripts "${ROOTDIR}/milters" config_is_milter_enable
 run_scripts "${ROOTDIR}/services" config_is_service_enable
 
-cp .config out/
-
-package_manager_finalize
+# Run all milters / services finalize functions
+callback_run_all finalize
 
 run_scripts "${ROOTDIR}/packaging" config_is_packaging_enable
