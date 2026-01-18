@@ -5,3 +5,18 @@ config POSTFIX_ENABLE
 	  Use postfix MTA, a widely-used alternative to Sendmail.
 
 	  Postfix attempts to be fast, easy to administer, and secure. The outside has a definite Sendmail-ish flavor, but the inside is completely different.
+
+if POSTFIX_ENABLE
+
+config POSTFIX_HEADER_CHECKS
+	bool
+	default n
+
+config POSTFIX_REMOVE_CLIENT_IP
+	bool "Remove client origin IP addr"
+	default y
+	select POSTFIX_HEADER_CHECKS
+	help
+	  Hide client IP from mail headers
+
+endif # POSTFIX_ENABLE

@@ -51,6 +51,10 @@ home_mailbox = Maildir/
 
 EOF
 
+if config_read_bool CMS_POSTFIX_HEADER_CHECKS; then
+	echo 'header_checks = regexp:/etc/postfix/header_checks'
+fi
+
 # Currently only one SSL provider
 if config_is_service_enable ssl; then
 	cat - <<EOF
@@ -122,3 +126,14 @@ anvil     unix  -       -       y       -       1       anvil
 scache    unix  -       -       y       -       1       scache
 postlog   unix-dgram n  -       n       -       1       postlogd
 EOF
+
+if ! config_read_bool CMS_POSTFIX_HEADER_CHECKS; then
+	exit 0
+fi
+
+exec >"${postfix_dir}/header_checks"
+
+if config_read_bool CMS_POSTFIX_REMOVE_CLIENT_IP; then
+	echo '/^Received: .*/		IGNORE'
+	echo '/^X-Originating-IP:/	IGNORE'
+fi
