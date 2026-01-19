@@ -1,5 +1,6 @@
 config MILTERS_OPENDMARC_ENABLE
 	bool "OpenDMARC"
 	default n
+	select MILTERS_OPENDKIM_ENABLE
 	help
 	  Enable OpenDMARC milter configuration
