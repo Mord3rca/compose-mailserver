@@ -22,7 +22,7 @@ install_apache_finalize() {
 	install_makeself_post_install_script "${ROOTDIR}/tools/lib/install.d/target-enable-vhosts" 50-apache-enable-vhosts
 }
 
-install_gleanup() {
+install_gcleanup() {
 	rm -f "${_apache_a2en_tmpfile}"
 }
 
