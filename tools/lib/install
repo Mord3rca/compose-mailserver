@@ -14,9 +14,9 @@ install_apache_vhost() {
 }
 
 install_apache_finalize() {
-	config_is_packaging_enable makeself || return
+	config_is_packaging_enable makeself || return 0
 
-	[ -n "$(cat "${_apache_a2en_tmpfile}")" ] || return
+	[ -n "$(cat "${_apache_a2en_tmpfile}")" ] || return 0
 
 	cp "${_apache_a2en_tmpfile}" "${OUTDIR}/.apache-a2en-list"
 	install_makeself_post_install_script "${ROOTDIR}/tools/lib/install.d/target-enable-vhosts" 50-apache-enable-vhosts
@@ -28,14 +28,14 @@ install_gcleanup() {
 
 ## MAKESELF FUNCTIONS
 
-_makeself_pre_install_dir="${OUTDIR}/post-install.d/"
+_makeself_pre_install_dir="${OUTDIR}/pre-install.d/"
 _makeself_post_install_dir="${OUTDIR}/post-install.d/"
 
 install_makeself_post_install_script() {
 	local script="${1}"
 	local name="${2:-"$(basename "${script}")"}"
 
-	config_is_packaging_enable makeself || return
+	config_is_packaging_enable makeself || return 0
 
 	install -D "${script}" "${_makeself_pre_install_dir}/${name}"
 }
@@ -44,7 +44,7 @@ install_makeself_post_install_script() {
 	local script="${1}"
 	local name="${2:-"$(basename "${script}")"}"
 
-	config_is_packaging_enable makeself || return
+	config_is_packaging_enable makeself || return 0
 
 	install -D "${script}" "${_makeself_post_install_dir}/${name}"
 }
