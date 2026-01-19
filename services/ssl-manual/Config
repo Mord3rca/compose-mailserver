@@ -4,12 +4,19 @@ config SSL_MANUAL_CERT_PATH
 	string "SSL Cert Path"
 	default "/etc/ssl/private/cert.pem"
 	help
-	  On host path of cert / fullchain file
+	  On target path of cert / fullchain file
 
 config SSL_MANUAL_KEY_PATH
 	string "SSL Key Path"
 	default "/etc/ssl/private/key.pem"
 	help
-	  On host path of key file
+	  On target path of key file
+
+config SSL_MANUAL_GENERATE_CERTS
+	bool "Generate SSL certs"
+	default n
+	help
+	  Generate SSL chain on host and bundle it
+	  CA will be created in KEY_PATH directory (with name ca.pem)
 
 endif # SSL_MANUAL_ENABLE

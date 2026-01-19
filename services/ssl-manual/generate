@@ -1,0 +1,68 @@
+#!/bin/bash
+
+[ -v V ] && set -x
+
+set -eu -o pipefail
+
+[ -v WORKDIR ] || {
+	echo "WORKDIR not set"
+	exit 1
+} >&2
+
+if ! config_read_bool CMS_SSL_MANUAL_GENERATE_CERTS; then
+	exit 0
+fi
+
+ssl_manual_workdir="$(mktemp --directory --tmpdir cms-ssl-manual-XXXXXX)"
+trap 'rm -rf "${ssl_manual_workdir}"' EXIT
+
+root_ca_file="${ssl_manual_workdir}/ca.pem"
+root_ca_key_file="${ssl_manual_workdir}/ca.key"
+
+cert_file="${ssl_manual_workdir}/cert.pem"
+cert_csr_file="${ssl_manual_workdir}/cert.csr"
+cert_key_file="${ssl_manual_workdir}/cert.key"
+cert_ext_file="${ssl_manual_workdir}/cert.v3.ext"
+
+# Generate CA key
+openssl genrsa -out "${root_ca_key_file}" 4096 2>/dev/null
+
+# Generate CA
+openssl req -x509 -new -nodes -key "${root_ca_key_file}" \
+	-sha256 -days 1826 -out "${root_ca_file}" \
+	-subj '/CN=CMS Root CA' 2>/dev/null
+
+# Generate CA / Key for SSL service
+openssl req -new -nodes -out "${cert_csr_file}" -newkey rsa:4096 \
+	-keyout "${cert_key_file}" -subj "/CN=mail.${CMS_DOMAIN_NAME}" 2>/dev/null
+
+cat >"${cert_ext_file}" <<EOF
+authorityKeyIdentifier=keyid,issuer
+basicConstraints=CA:FALSE
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = mail.${CMS_DOMAIN_NAME}
+IP.1 = ${CMS_SERVER_PUBLIC_IPv4}
+EOF
+
+openssl x509 -req -in "${cert_csr_file}" \
+	-CA "${root_ca_file}" -CAkey "${root_ca_key_file}" \
+	-CAcreateserial -out "${cert_file}" -days 730 -sha256 \
+	-extfile "${cert_ext_file}" 2>/dev/null
+
+key_dest="${OUTDIR}/target/$(dirname "${CMS_SSL_MANUAL_KEY_PATH}")"
+
+mkdir -p "${OUTDIR}/target/$(dirname "${CMS_SSL_MANUAL_CERT_PATH}")" "${key_dest}"
+
+# Create fullchain certificate
+cat "${root_ca_file}" "${cert_file}" >"${OUTDIR}/target/${CMS_SSL_MANUAL_CERT_PATH}"
+
+cp "${root_ca_file}" "${OUTDIR}/target/$(dirname "${CMS_SSL_MANUAL_CERT_PATH}")"
+
+# Save key files
+cp "${cert_key_file}" "${OUTDIR}/target/${CMS_SSL_MANUAL_KEY_PATH}"
+cp "${root_ca_key_file}" "${key_dest}"
+
+chmod 640 "${OUTDIR}/target/${CMS_SSL_MANUAL_KEY_PATH}" "${key_dest}/ca.key"
