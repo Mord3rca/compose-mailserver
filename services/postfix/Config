@@ -19,4 +19,16 @@ config POSTFIX_REMOVE_CLIENT_IP
 	help
 	  Hide client IP from mail headers
 
+config POSTFIX_ENABLE_VRFY
+	bool "Enable VRFY command"
+	default n
+	help
+	  Enable VRFY command which is unsafe since it can be used to map users & cause DoS
+
+config POSTFIX_ENABLE_EXPN
+	bool "Enable EXPN command"
+	default n
+	help
+	  Enable EXPN command which is unsafe since it can be used to expose sensitive info & abuse mailing lists
+
 endif # POSTFIX_ENABLE
