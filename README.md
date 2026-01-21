@@ -23,12 +23,12 @@ It's mostly in order.
     - [ ] Auto SSL regen with Lets Encrypt
   - [x] List DNS entries required
   - [x] OpenDKIM
-  - [ ] OpenDMARC
+  - [x] OpenDMARC
   - [x] SPF
 - [x] Lets put some `menuconfig` magic in this !
-- [ ] Defconfig
+- [x] Defconfig
   - [ ] Openrelay
-  - [ ] Postfix / Dovecot minimal
+  - [x] Postfix / Dovecot minimal
   - [ ] Postfix / Dovecot w/ web frontend
 - [x] Deploy target
   - [x] Via self contained archive ?

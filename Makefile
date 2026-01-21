@@ -17,3 +17,6 @@ tools/kconfig/build/%conf:
 
 menuconfig: tools/kconfig/build/mconf
 	tools/kconfig/build/mconf Config
+
+%_defconfig: configs/%_defconfig tools/kconfig/build/conf
+	tools/kconfig/build/conf --defconfig $< Config
