@@ -2,13 +2,54 @@
 
 Sets of scripts to generate mailserver configuration and send it to a Linux machine.
 
+## Requirement
+
+To use this software you will need to be on a Linux-like Operating System and have the following software installed:
+
+* Bash
+* Coreutils
+* GCC Toolchain
+* Make
+* Makeself (if your enable Makeself output)
+* OpenSSL (if you enable SSL support)
+
+Currently, all test are done on Debian 13 .. Support for other distros will come.
+
 ## Usage
 
-Use `make menuconfig` to create your mailserver configuration.
+### Use pre-existing configuration
 
-Once it is done, just run `make` (or call `./run.sh` directly) to generate all configuration files
+Pre-existing configuration exist in **configs/**, to use them run:
 
-If you have selected the makeself output, send it to your server and run it.
+```sh
+$ make <defconfig_file>
+$ make menuconfig  # You still have to customize at least General setup (domain & ip)
+$ make
+```
+
+List of defconfigs:
+
+* *postfix_dovecot_minimal_defconfig*: A minimal postfix / dovecot server with no web frontend using PAM auth
+
+### From scratch
+
+You can also configure your own setup by skipping the defconfig part:
+
+```sh
+$ make menuconfig
+$ make
+```
+
+## Serverside installation
+
+Once you have configured and generated your **artifacts**, you can send them to your server.
+
+List of artifacts:
+
+* tarball: A simple tarball with your configuration. Currently, permission are invalid since all of them are own by root:root
+
+* makeself: A self installer which can be executed on your server (with root perm) to install everything.
+Once done, just `reboot` and you have a fully fonctional mailserver.
 
 ## TODO
 
