@@ -1,0 +1,19 @@
+
+_perms_file="$(mktemp --tmpdir cms-perms-file-XXXXXX)"
+
+perms_gcleanup() {
+	rm -f "${_perms_file}"
+}
+
+perms_finalize() {
+	cp "${_perms_file}" "${OUTDIR}/.perms"
+}
+
+perms_set_mode() {
+	local path="${1##${OUTDIR}/target}"
+	local mode="${2}"
+	local user="${3}"
+	local group="${4:-${user}}"
+
+	echo "z ${path} ${mode} ${user} ${group} - -" >>"${_perms_file}"
+}
