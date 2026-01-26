@@ -18,6 +18,7 @@ add_runtime_deps opendkim
 
 # Create default RSA key
 openssl genrsa -out "${opendkim_key_dir}/default.private" 2048
+perms_set_mode "${opendkim_key_dir}/default.private" 0600 opendkim
 
 create_dns_entry "default._domainkey.${CMS_DOMAIN_NAME}." TXT \
 	"v=DKIM1;h=sha256;k=rsa;p=$(serialize_rsa_pubkey "${opendkim_key_dir}/default.private");"
@@ -61,7 +62,5 @@ OversignHeaders         From
 TrustAnchorFile         /usr/share/dns/root.key
 UserID                  opendkim
 EOF
-
-install -D "${WORKDIR}/files/post-install" "${OUTDIR}/post-install.d/99-opendkim-perm"
 
 milter_register inet:127.0.0.1:8891
