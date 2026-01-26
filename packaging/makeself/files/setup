@@ -44,5 +44,8 @@ exec_all_script_in_dir pre-install.d
 echo '* Copying configuration to root filesystem'
 cp -av target/* /
 
+echo '* Applying special file permssions'
+systemd-tmpfiles --create ./.perms
+
 echo '* Running post-install script'
 exec_all_script_in_dir post-install.d

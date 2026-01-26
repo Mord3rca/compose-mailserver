@@ -9,5 +9,26 @@ set -eu -o pipefail
 	exit 1
 } >&2
 
-tar --group=root --owner=root \
-	-czf "${ARTIFACTSDIR}/cms-config-$(date -u +%s).tar.gz" -C "${OUTDIR}/target" .
+_tarball_tmpfile="$(mktemp --tmpdir cms-tarball-XXXXXX.tar)"
+
+archive_gcleanup() {
+	rm -r "${_tarball_tmpfile}"
+}
+
+tar --group=root --owner=root -cf "${_tarball_tmpfile}" -C "${OUTDIR}/target" .
+
+# Use .perms file to set correctly file permissions
+while read -r type path mode user group _ _; do
+	case "${type}" in
+	z)
+		tar --delete --file "${_tarball_tmpfile}" ".${path}"
+		tar --update --file "${_tarball_tmpfile}" \
+			--owner="${user}" --group="${group}" \
+			--mode="${mode}" -C "${OUTDIR}/target" ".${path}"
+		;;
+	*)
+		;;
+	esac
+done <"${OUTDIR}/.perms"
+
+cp -a "${_tarball_tmpfile}" "${ARTIFACTSDIR}/cms-config-$(date -u +%s).tar.gz"
