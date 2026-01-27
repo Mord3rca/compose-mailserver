@@ -1,5 +1,5 @@
 #!/bin/bash
 
 while read -r vhost_name; do
-	a2en "${vhost_name}"
+	a2ensite "${vhost_name}"
 done <"${PWD}/.apache-a2en-list"

@@ -1,0 +1,5 @@
+config WEB_AUTOCONFIG_ENABLE
+	bool "Autoconfig"
+	default n
+	help
+	  Create an autoconfig webpage to allow mail client configuration discovery (like Thunderbird)

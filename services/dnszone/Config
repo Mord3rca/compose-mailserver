@@ -3,3 +3,13 @@ config DNSZONE_ENABLE
 	default y
 	help
 	  Create dns_entries files to list required DNS entries
+
+if DNSZONE_ENABLE
+
+config DNSZONE_AUTOCONFIG
+	bool "Autoconfig via DNS"
+	default n
+	help
+	  Create SRV DNS entries to auto configure mail clients (RFC 6186)
+
+endif # DNSZONE_ENABLE

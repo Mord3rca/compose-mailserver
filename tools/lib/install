@@ -10,7 +10,7 @@ install_apache_vhost() {
 
 	mkdir -p "${_apache_vhost_dir}/"
 	sed -e "s/%%DOMAIN_NAME%%/${CMS_DOMAIN_NAME}/g" "${file}" >"${_apache_vhost_dir}/${vhost_name}.conf"
-	echo "$(basename "${file}")" >"${_apache_a2en_tmpfile}"
+	echo "${vhost_name}" >"${_apache_a2en_tmpfile}"
 }
 
 install_apache_finalize() {

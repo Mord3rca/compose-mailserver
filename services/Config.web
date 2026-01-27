@@ -1,5 +1,6 @@
 menu "Web Frontend"
 
+source "services/web-autoconfig/Config"
 source "services/web-roundcube/Config"
 
 endmenu
