@@ -46,7 +46,7 @@ Once you have configured and generated your **artifacts**, you can send them to 
 
 List of artifacts:
 
-* tarball: A simple tarball with your configuration. Currently, permission are invalid since all of them are own by root:root
+* tarball: A simple tarball with your configuration.
 
 * makeself: A self installer which can be executed on your server (with root perm) to install everything.
 Once done, just `reboot` and you have a fully fonctional mailserver.
@@ -60,7 +60,7 @@ It's mostly in order.
   - [x] Dovecot configuration
   - [ ] Web frontend (Apache or Nginx ...)
     - [ ] Roundcube
-    - [ ] Autoconfig file
+    - [x] Autoconfig file
     - [ ] Auto SSL regen with Lets Encrypt
   - [x] List DNS entries required
   - [x] OpenDKIM
