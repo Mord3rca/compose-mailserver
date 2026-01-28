@@ -10,10 +10,10 @@ all: .config
 	@exit 1
 
 clean:
-	$(RM) -r artifacts/ out/
+	$(RM) -r artifacts/ out/ tools/kconfig/build
 
 tools/kconfig/build/%conf:
-	+cd tools/kconfig/ && make obj=build -f Makefile.standalone
+	+make obj=build -C tools/kconfig -f Makefile.standalone "build/$$(basename "$@")"
 
 menuconfig: tools/kconfig/build/mconf
 	tools/kconfig/build/mconf Config
