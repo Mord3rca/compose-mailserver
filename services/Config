@@ -4,6 +4,4 @@ source "services/dnszone/Config"
 source "services/dovecot/Config"
 source "services/postfix/Config"
 
-source "services/Config.ssl"
-
 endmenu

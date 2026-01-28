@@ -12,6 +12,9 @@ config SERVER_PUBLIC_IPv4
 	default "0.0.0.0"
 	help
 	  Server's public IPv4 addr
+
+source "services/Config.ssl"
+
 endmenu
 
 source "services/Config"
