@@ -3,3 +3,13 @@ config MILTERS_OPENDKIM_ENABLE
 	default n
 	help
 	  Configure OpenDKIM
+
+if MILTERS_OPENDKIM_ENABLE
+
+config MILTERS_OPENDKIM_KEY_PATH
+	string "Optional RSA key path"
+	default ''
+	help
+	  Provide a RSA key path (will be generated if empty)
+
+endif

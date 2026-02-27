@@ -16,8 +16,14 @@ mkdir -p "${opendkim_key_dir}"
 
 add_runtime_deps opendkim
 
-# Create default RSA key
-openssl genrsa -out "${opendkim_key_dir}/default.private" 2048
+provide_key="$(config_read_string CMS_MILTERS_OPENDKIM_KEY_PATH)"
+
+if [ -z "${provide_key}" ]; then
+	# Create default RSA key
+	openssl genrsa -out "${opendkim_key_dir}/default.private" 2048
+else
+	cp "${provide_key}" "${opendkim_key_dir}/default.private"
+fi
 perms_set_mode "${opendkim_key_dir}/default.private" 0600 opendkim
 
 create_dns_entry "default._domainkey.${CMS_DOMAIN_NAME}." TXT \
