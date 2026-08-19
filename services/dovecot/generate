@@ -104,3 +104,34 @@ if config_is_service_enable ssl; then
 		echo "ssl_key = <$(ssl_get_key_path)"
 	fi
 fi
+
+if config_read_bool CMS_DOVECOT_PLUGIN_SIEVE; then
+	add_runtime_deps dovecot-{sieve,managesieved}
+	cat - <<EOF
+protocols {
+    sieve = yes
+}
+
+protocol lmtp {
+    mail_plugins = \$mail_plugins sieve
+}
+
+sieve_script personal {
+    driver = file
+    path = ~/Maildir/sieve
+    active_path = ~/Maildir/.dovecot.sieve
+}
+
+service managesieve-login {
+    inet_listener sieve {
+        port = 4190
+    }
+}
+
+service managesieve {
+}
+
+protocol sieve {
+}
+EOF
+fi

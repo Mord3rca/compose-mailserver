@@ -6,10 +6,35 @@ config DOVECOT_ENABLE
 
 if DOVECOT_ENABLE
 
+choice
+	prompt "Dovecot login method"
+	default DOVECOT_LOGIN_PAM
+	help
+	  Login method for Dovecot
+
+config DOVECOT_LOGIN_PAM
+	bool "PAM"
+	help
+	  Use default PAM login method
+
+config DOVECOT_LOGIN_PASSWD_FILE
+	bool "passwd file"
+	help
+	  Use a passwd file
+
+endchoice
+
 config DOVECOT_VERSION_2_4
 	bool "Dovecot version>=2.4"
 	default n
 	help
 	  Generate configuration file for dovecot >= 2.4
+
+config DOVECOT_PLUGIN_SIEVE
+	bool "Enable Sieve plugin"
+	default n
+	help
+	  Use sieve & managesieved plugin to allow
+	  serverside mail filtering
 
 endif
